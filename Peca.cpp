@@ -1,8 +1,8 @@
-#include "Peca.h"
+﻿#include "Peca.h"
 
 Peca::Peca()
 {
-    posicao.linha = 0;        // começa no topo
+    posicao.linha = 1;        // começa no topo
     posicao.coluna = 4;       // mais ou menos a meio (o tabuleiro tem 10 colunas)
 
     for (int i = 0; i < NUM_BLOCOS; i++)
@@ -34,6 +34,27 @@ void Peca::deslocar(int dLinha, int dColuna)
 {
     posicao.linha = posicao.linha + dLinha;
     posicao.coluna = posicao.coluna + dColuna;
+}
+
+void Peca::rodar() {
+    for (int i = 0; i < NUM_BLOCOS; i++)
+    {
+        int antigaLinha = forma[i].linha;
+        int antigaColuna = forma[i].coluna;
+
+        forma[i].linha = antigaColuna;
+        forma[i].coluna = -antigaLinha;
+    }
+}
+void Peca::rodarContrario() {
+    for (int i = 0; i < NUM_BLOCOS; i++)
+    {
+        int antigaLinha = forma[i].linha;
+        int antigaColuna = forma[i].coluna;
+
+        forma[i].linha = -antigaColuna;
+        forma[i].coluna = antigaLinha;
+    }
 }
 
 void Peca::definirForma(const int novaForma[NUM_BLOCOS][2])

@@ -1,4 +1,4 @@
-#include <cstdlib>
+﻿#include <cstdlib>
 #include <ctime>
 #include <curses.h>
 #include "Ecra.h"
@@ -6,15 +6,36 @@
 #include "Peca.h"
 #include "PecaI.h"
 #include "PecaO.h"
+#include "PecaZ.h"
+#include "PecaT.h"
+#include "PecaS.h"
+#include "PecaL.h"
+#include "PecaJ.h"
 
-// Cria uma Peca nova ao acaso (quadrado ou barra)
+// Cria uma Peca nova ao acaso (7 pecas)
 Peca* criarPeca()
 {
-    if (rand() % 2 == 0)
-    {
+    int npeca = rand() % 7;
+    switch (npeca) {
+    case 0:
         return new PecaO();
+    case 1:
+        return new PecaI();
+    case 2:
+        return new PecaT();
+    case 3:
+        return new PecaL();
+    case 4:
+        return new PecaJ();
+    case 5:
+        return new PecaS();
+    case 6:
+        return new PecaZ();
+    default:
+        return new PecaO();
+
     }
-    return new PecaI();
+
 }
 
 // Move a Peca; se não couber, desfaz o movimento e devolve false
@@ -24,6 +45,15 @@ bool tentarMover(Peca& peca, const Tabuleiro& tabuleiro, int dLinha, int dColuna
     if (!tabuleiro.cabe(peca))
     {
         peca.deslocar(-dLinha, -dColuna);
+        return false;
+    }
+    return true;
+}
+bool tentarRodar(Peca& peca, const Tabuleiro& tabuleiro) {
+    peca.rodar();
+    if (!tabuleiro.cabe(peca))
+    {
+        peca.rodarContrario();
         return false;
     }
     return true;
@@ -38,7 +68,8 @@ int main()
 
     Ecra ecra;                         // liga o PDCurses
     Tabuleiro tabuleiro;               // matriz vazia
-    Peca* peca = criarPeca();
+    Peca* peca = criarPeca(); //peça que é mostrada no jogo
+    Peca* proximaPeca = criarPeca(); //proxima peca (esta gravada no ecra)
     int contadorFrames = 0;
     bool aJogar = true;
 
@@ -49,6 +80,7 @@ int main()
         if (tecla == KEY_LEFT)       tentarMover(*peca, tabuleiro, 0, -1);
         else if (tecla == KEY_RIGHT) tentarMover(*peca, tabuleiro, 0, 1);
         else if (tecla == KEY_DOWN)  tentarMover(*peca, tabuleiro, 1, 0);
+        else if (tecla == KEY_UP) tentarRodar(*peca, tabuleiro);
         else if (tecla == 'q')       aJogar = false;
 
         // 2. a Peca desce sozinha
@@ -63,21 +95,23 @@ int main()
                 tabuleiro.fixar(*peca);
                 tabuleiro.eliminarLinhasCompletas();
                 delete peca;
-                peca = criarPeca();
+                peca = proximaPeca;
+                proximaPeca = criarPeca();
                 if (!tabuleiro.cabe(*peca))
                 {
-                    aJogar = false;    // a Peca nova não cabe: fim do jogo
+                    aJogar = false; // a Peca nova não cabe: fim do jogo
                 }
             }
         }
 
         // 4. desenhar
-        ecra.desenhar(tabuleiro, *peca);
+        ecra.desenhar(tabuleiro, *peca, *proximaPeca);
 
         // 5. esperar
         napms(MS_POR_FRAME);
     }
 
     delete peca;
+    delete proximaPeca;
     return 0;                          // aqui o ~Ecra() desliga o PDCurses
 }

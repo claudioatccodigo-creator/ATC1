@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "Posicao.h"
 
 // Logica: o quadrado (2x2 blocos) que cai dentro dos limites.
@@ -14,6 +14,8 @@ public:
     Posicao obterPosicao() const;
     void obterBlocos(Posicao blocos[NUM_BLOCOS]) const;
     void deslocar(int dLinha, int dColuna);
+    virtual void rodar();
+    virtual void rodarContrario();
 
 protected:
     void definirForma(const int novaForma[NUM_BLOCOS][2]);

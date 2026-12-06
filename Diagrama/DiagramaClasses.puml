@@ -1,0 +1,68 @@
+@startuml DiagramaClasses
+title Diagrama de Classes - PROJECTATCCC (Tetris)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+package "Interface" {
+  class Ecra {
+    + Ecra()
+    + ~Ecra()
+    + lerTecla() : int {query}
+    + desenhar(tabuleiro : const Tabuleiro&, peca : const Peca&) : void {query}
+    - desenharTabuleiro(tabuleiro : const Tabuleiro&) : void {query}
+    - desenharPeca(peca : const Peca&) : void {query}
+  }
+}
+
+package "Logica" {
+  class Tabuleiro {
+    + {static} linhas : const int = 20
+    + {static} colunas : const int = 10
+    - celulas : int [linhas][colunas]
+    + Tabuleiro()
+    + estaOcupada(linha : int, coluna : int) : bool {query}
+    + cabe(peca : const Peca&) : bool {query}
+    + fixar(peca : const Peca&) : void
+    + eliminarLinhasCompletas() : int
+  }
+
+  class Peca {
+    + {static} NUM_BLOCOS : const int = 4
+    - posicao : Posicao
+    - forma : Posicao [NUM_BLOCOS]
+    + Peca()
+    + <<virtual>> ~Peca()
+    + obterPosicao() : Posicao {query}
+    + obterBlocos(blocos : Posicao [NUM_BLOCOS]) : void {query}
+    + deslocar(dLinha : int, dColuna : int) : void
+    # definirForma(novaForma : const int [NUM_BLOCOS][2]) : void
+  }
+
+  class PecaO {
+    + PecaO()
+  }
+
+  class PecaI {
+    + PecaI()
+  }
+
+  class Posicao <<struct>> {
+    + linha : int
+    + coluna : int
+  }
+}
+
+Peca <|-- PecaO
+Peca <|-- PecaI
+Peca *-- "5" Posicao : posicao + forma[4]
+Tabuleiro ..> Peca : <<usa>> cabe() / fixar()
+Ecra ..> Tabuleiro : <<desenha>>
+Ecra ..> Peca : <<desenha>>
+
+note bottom of Ecra
+  Unica classe que usa o PDCurses.
+  main() (Main.cpp) cria o Ecra, o Tabuleiro
+  e as Pecas (new PecaO / new PecaI ao acaso).
+end note
+@enduml

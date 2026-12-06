@@ -19,3 +19,10 @@
 .vs/VSWorkspaceState.json
 .vs/ATC1.slnx/FileContentIndex/6ef4c77d-e639-413e-b238-2b5fe696eeac.vsidx
 /.vs/ATC1.slnx/FileContentIndex
+
+# Visual Studio (geral)
+.vs/
+x64/
+Debug/
+Release/
+*.user

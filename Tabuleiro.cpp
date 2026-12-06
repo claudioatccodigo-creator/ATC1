@@ -1,4 +1,4 @@
-#include "Tabuleiro.h"
+﻿#include "Tabuleiro.h"
 
 Tabuleiro::Tabuleiro() {
     for (int l = 0; l < linhas; l++)

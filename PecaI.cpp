@@ -1,8 +1,7 @@
-#include "PecaI.h"
-#include "PecaO.h"
+﻿#include "PecaI.h"
 
-PecaO::PecaO()
+PecaI::PecaI()
 {
-    const int formaO[Peca::NUM_BLOCOS][2] = { {0,0}, {0,1}, {1,0}, {1,1} };
-    definirForma(formaO);
+    const int formaI[Peca::NUM_BLOCOS][2] = { {0,-1}, {0,0}, {0,1}, {0,2} };   // barra deitada (1x4)
+    definirForma(formaI);
 }

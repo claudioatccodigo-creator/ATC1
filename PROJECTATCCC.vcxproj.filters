@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Logica">
+      <UniqueIdentifier>{4cc86389-eb72-468b-ba3a-bbc6a8b86b75}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Interface">
+      <UniqueIdentifier>{3ec80bb8-8d24-45f4-92bb-48330e17606c}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Posicao.h">
+      <Filter>Logica</Filter>
+    </ClInclude>
+    <ClInclude Include="Peca.h">
+      <Filter>Logica</Filter>
+    </ClInclude>
+    <ClInclude Include="PecaI.h">
+      <Filter>Logica</Filter>
+    </ClInclude>
+    <ClInclude Include="PecaO.h">
+      <Filter>Logica</Filter>
+    </ClInclude>
+    <ClInclude Include="Tabuleiro.h">
+      <Filter>Logica</Filter>
+    </ClInclude>
+    <ClInclude Include="Ecra.h">
+      <Filter>Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="PecaT.h">
+      <Filter>Logica</Filter>
+    </ClInclude>
+    <ClInclude Include="PecaJ.h">
+      <Filter>Logica</Filter>
+    </ClInclude>
+    <ClInclude Include="PecaL.h">
+      <Filter>Logica</Filter>
+    </ClInclude>
+    <ClInclude Include="PecaS.h">
+      <Filter>Logica</Filter>
+    </ClInclude>
+    <ClInclude Include="PecaZ.h">
+      <Filter>Logica</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Peca.cpp">
+      <Filter>Logica</Filter>
+    </ClCompile>
+    <ClCompile Include="PecaI.cpp">
+      <Filter>Logica</Filter>
+    </ClCompile>
+    <ClCompile Include="PecaO.cpp">
+      <Filter>Logica</Filter>
+    </ClCompile>
+    <ClCompile Include="Tabuleiro.cpp">
+      <Filter>Logica</Filter>
+    </ClCompile>
+    <ClCompile Include="Ecra.cpp">
+      <Filter>Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="Main.cpp">
+      <Filter>Interface</Filter>
+    </ClCompile>
+    <ClCompile Include="PecaT.cpp">
+      <Filter>Logica</Filter>
+    </ClCompile>
+    <ClCompile Include="PecaJ.cpp">
+      <Filter>Logica</Filter>
+    </ClCompile>
+    <ClCompile Include="PecaL.cpp">
+      <Filter>Logica</Filter>
+    </ClCompile>
+    <ClCompile Include="PecaS.cpp">
+      <Filter>Logica</Filter>
+    </ClCompile>
+    <ClCompile Include="PecaZ.cpp">
+      <Filter>Logica</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>
