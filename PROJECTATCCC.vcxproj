@@ -78,7 +78,7 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>C:\Users\david\PDCurses-3.9-x64\PDCurses-3.9;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Logica\Cabecalhos;$(ProjectDir)Interface;C:\Users\david\PDCurses-3.9-x64\PDCurses-3.9;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -97,7 +97,7 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>C:\Users\david\PDCurses-3.9-x64\PDCurses-3.9;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Logica\Cabecalhos;$(ProjectDir)Interface;C:\Users\david\PDCurses-3.9-x64\PDCurses-3.9;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -114,7 +114,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>C:\Users\david\PDCurses-3.9-x64\PDCurses-3.9;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Logica\Cabecalhos;$(ProjectDir)Interface;C:\Users\david\PDCurses-3.9-x64\PDCurses-3.9;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -133,7 +133,7 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>C:\Users\david\PDCurses-3.9-x64\PDCurses-3.9;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Logica\Cabecalhos;$(ProjectDir)Interface;C:\Users\david\PDCurses-3.9-x64\PDCurses-3.9;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -144,30 +144,35 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="PecaJ.h" />
-    <ClInclude Include="PecaL.h" />
-    <ClInclude Include="PecaO.h" />
-    <ClInclude Include="PecaI.h" />
-    <ClInclude Include="Ecra.h" />
-    <ClInclude Include="PecaS.h" />
-    <ClInclude Include="PecaT.h" />
-    <ClInclude Include="PecaZ.h" />
-    <ClInclude Include="Posicao.h" />
-    <ClInclude Include="Peca.h" />
-    <ClInclude Include="Tabuleiro.h" />
+    <ClInclude Include="Logica\Cabecalhos\Classificacoes.h" />
+    <ClInclude Include="Logica\Cabecalhos\Jogo.h" />
+    <ClInclude Include="Logica\Cabecalhos\Peca.h" />
+    <ClInclude Include="Logica\Cabecalhos\PecaI.h" />
+    <ClInclude Include="Logica\Cabecalhos\PecaJ.h" />
+    <ClInclude Include="Logica\Cabecalhos\PecaL.h" />
+    <ClInclude Include="Logica\Cabecalhos\PecaO.h" />
+    <ClInclude Include="Logica\Cabecalhos\PecaS.h" />
+    <ClInclude Include="Logica\Cabecalhos\PecaT.h" />
+    <ClInclude Include="Logica\Cabecalhos\PecaZ.h" />
+    <ClInclude Include="Logica\Cabecalhos\Posicao.h" />
+    <ClInclude Include="Logica\Cabecalhos\Registo.h" />
+    <ClInclude Include="Logica\Cabecalhos\Tabuleiro.h" />
+    <ClInclude Include="Interface\Ecra.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Ecra.cpp" />
+    <ClCompile Include="Logica\Origem\Classificacoes.cpp" />
+    <ClCompile Include="Logica\Origem\Jogo.cpp" />
+    <ClCompile Include="Logica\Origem\Peca.cpp" />
+    <ClCompile Include="Logica\Origem\PecaI.cpp" />
+    <ClCompile Include="Logica\Origem\PecaJ.cpp" />
+    <ClCompile Include="Logica\Origem\PecaL.cpp" />
+    <ClCompile Include="Logica\Origem\PecaO.cpp" />
+    <ClCompile Include="Logica\Origem\PecaS.cpp" />
+    <ClCompile Include="Logica\Origem\PecaT.cpp" />
+    <ClCompile Include="Logica\Origem\PecaZ.cpp" />
+    <ClCompile Include="Logica\Origem\Tabuleiro.cpp" />
+    <ClCompile Include="Interface\Ecra.cpp" />
     <ClCompile Include="Main.cpp" />
-    <ClCompile Include="Peca.cpp" />
-    <ClCompile Include="PecaI.cpp" />
-    <ClCompile Include="PecaJ.cpp" />
-    <ClCompile Include="PecaL.cpp" />
-    <ClCompile Include="PecaO.cpp" />
-    <ClCompile Include="PecaS.cpp" />
-    <ClCompile Include="PecaT.cpp" />
-    <ClCompile Include="PecaZ.cpp" />
-    <ClCompile Include="Tabuleiro.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

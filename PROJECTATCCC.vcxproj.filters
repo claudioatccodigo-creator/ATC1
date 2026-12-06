@@ -4,78 +4,99 @@
     <Filter Include="Logica">
       <UniqueIdentifier>{4cc86389-eb72-468b-ba3a-bbc6a8b86b75}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Logica\Cabecalhos">
+      <UniqueIdentifier>{d9f71434-2668-44f3-91a2-86c40b84ce2c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Logica\Origem">
+      <UniqueIdentifier>{986e2306-694b-46bd-b010-68a80f770c65}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Interface">
       <UniqueIdentifier>{3ec80bb8-8d24-45f4-92bb-48330e17606c}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Posicao.h">
-      <Filter>Logica</Filter>
+    <ClInclude Include="Logica\Cabecalhos\Classificacoes.h">
+      <Filter>Logica\Cabecalhos</Filter>
     </ClInclude>
-    <ClInclude Include="Peca.h">
-      <Filter>Logica</Filter>
+    <ClInclude Include="Logica\Cabecalhos\Jogo.h">
+      <Filter>Logica\Cabecalhos</Filter>
     </ClInclude>
-    <ClInclude Include="PecaI.h">
-      <Filter>Logica</Filter>
+    <ClInclude Include="Logica\Cabecalhos\Peca.h">
+      <Filter>Logica\Cabecalhos</Filter>
     </ClInclude>
-    <ClInclude Include="PecaO.h">
-      <Filter>Logica</Filter>
+    <ClInclude Include="Logica\Cabecalhos\PecaI.h">
+      <Filter>Logica\Cabecalhos</Filter>
     </ClInclude>
-    <ClInclude Include="Tabuleiro.h">
-      <Filter>Logica</Filter>
+    <ClInclude Include="Logica\Cabecalhos\PecaJ.h">
+      <Filter>Logica\Cabecalhos</Filter>
     </ClInclude>
-    <ClInclude Include="Ecra.h">
+    <ClInclude Include="Logica\Cabecalhos\PecaL.h">
+      <Filter>Logica\Cabecalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Logica\Cabecalhos\PecaO.h">
+      <Filter>Logica\Cabecalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Logica\Cabecalhos\PecaS.h">
+      <Filter>Logica\Cabecalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Logica\Cabecalhos\PecaT.h">
+      <Filter>Logica\Cabecalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Logica\Cabecalhos\PecaZ.h">
+      <Filter>Logica\Cabecalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Logica\Cabecalhos\Posicao.h">
+      <Filter>Logica\Cabecalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Logica\Cabecalhos\Registo.h">
+      <Filter>Logica\Cabecalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Logica\Cabecalhos\Tabuleiro.h">
+      <Filter>Logica\Cabecalhos</Filter>
+    </ClInclude>
+    <ClInclude Include="Interface\Ecra.h">
       <Filter>Interface</Filter>
-    </ClInclude>
-    <ClInclude Include="PecaT.h">
-      <Filter>Logica</Filter>
-    </ClInclude>
-    <ClInclude Include="PecaJ.h">
-      <Filter>Logica</Filter>
-    </ClInclude>
-    <ClInclude Include="PecaL.h">
-      <Filter>Logica</Filter>
-    </ClInclude>
-    <ClInclude Include="PecaS.h">
-      <Filter>Logica</Filter>
-    </ClInclude>
-    <ClInclude Include="PecaZ.h">
-      <Filter>Logica</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Peca.cpp">
-      <Filter>Logica</Filter>
+    <ClCompile Include="Logica\Origem\Classificacoes.cpp">
+      <Filter>Logica\Origem</Filter>
     </ClCompile>
-    <ClCompile Include="PecaI.cpp">
-      <Filter>Logica</Filter>
+    <ClCompile Include="Logica\Origem\Jogo.cpp">
+      <Filter>Logica\Origem</Filter>
     </ClCompile>
-    <ClCompile Include="PecaO.cpp">
-      <Filter>Logica</Filter>
+    <ClCompile Include="Logica\Origem\Peca.cpp">
+      <Filter>Logica\Origem</Filter>
     </ClCompile>
-    <ClCompile Include="Tabuleiro.cpp">
-      <Filter>Logica</Filter>
+    <ClCompile Include="Logica\Origem\PecaI.cpp">
+      <Filter>Logica\Origem</Filter>
     </ClCompile>
-    <ClCompile Include="Ecra.cpp">
+    <ClCompile Include="Logica\Origem\PecaJ.cpp">
+      <Filter>Logica\Origem</Filter>
+    </ClCompile>
+    <ClCompile Include="Logica\Origem\PecaL.cpp">
+      <Filter>Logica\Origem</Filter>
+    </ClCompile>
+    <ClCompile Include="Logica\Origem\PecaO.cpp">
+      <Filter>Logica\Origem</Filter>
+    </ClCompile>
+    <ClCompile Include="Logica\Origem\PecaS.cpp">
+      <Filter>Logica\Origem</Filter>
+    </ClCompile>
+    <ClCompile Include="Logica\Origem\PecaT.cpp">
+      <Filter>Logica\Origem</Filter>
+    </ClCompile>
+    <ClCompile Include="Logica\Origem\PecaZ.cpp">
+      <Filter>Logica\Origem</Filter>
+    </ClCompile>
+    <ClCompile Include="Logica\Origem\Tabuleiro.cpp">
+      <Filter>Logica\Origem</Filter>
+    </ClCompile>
+    <ClCompile Include="Interface\Ecra.cpp">
       <Filter>Interface</Filter>
     </ClCompile>
     <ClCompile Include="Main.cpp">
       <Filter>Interface</Filter>
-    </ClCompile>
-    <ClCompile Include="PecaT.cpp">
-      <Filter>Logica</Filter>
-    </ClCompile>
-    <ClCompile Include="PecaJ.cpp">
-      <Filter>Logica</Filter>
-    </ClCompile>
-    <ClCompile Include="PecaL.cpp">
-      <Filter>Logica</Filter>
-    </ClCompile>
-    <ClCompile Include="PecaS.cpp">
-      <Filter>Logica</Filter>
-    </ClCompile>
-    <ClCompile Include="PecaZ.cpp">
-      <Filter>Logica</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

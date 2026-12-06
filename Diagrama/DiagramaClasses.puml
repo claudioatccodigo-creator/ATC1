@@ -4,18 +4,54 @@ skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
 
-package "Interface" {
+class "Main.cpp" as MainCpp <<utility>> {
+  + main() : int
+}
+
+
+package "Interface (pasta Interface)" {
   class Ecra {
+    - origemLinha : int = 0
+    - origemColuna : int = 0
     + Ecra()
     + ~Ecra()
     + lerTecla() : int {query}
-    + desenhar(tabuleiro : const Tabuleiro&, peca : const Peca&) : void {query}
+    + desenhar(tabuleiro : const Tabuleiro&, peca : const Peca&, proximaPeca : const Peca&, Pontos : int) : void {query}
+    + desenharMenu() : void {query}
+    + desenharClassificacoes(lista : const std::vector<Registo>&) : void {query}
+    + getNome() : std::string {query}
+    + esperarTecla() : void {query}
+    + limpaTeclas() : void {query}
+    + desenharGameOver() : void {query}
+    + mensagemERRO(ficheiro : const std::string&) : void {query}
     - desenharTabuleiro(tabuleiro : const Tabuleiro&) : void {query}
+    - desenharCaixa() : void {query}
     - desenharPeca(peca : const Peca&) : void {query}
+    - desenharProximaPeca(proximaPeca : const Peca&) : void {query}
   }
 }
 
-package "Logica" {
+package "Logica (Logica/Cabecalhos + Logica/Origem)" {
+  class Jogo {
+    - {static} MS_POR_FRAME : const int = 50
+    - {static} FRAMES_POR_QUEDA : const int = 10
+    - Pontos : int
+    - Nome : std::string
+    - classificacoes : Classificacoes
+    - ecra : Ecra
+    - peca : Peca*
+    - proximaPeca : Peca*
+    + Jogo()
+    + ~Jogo()
+    + correrJogo() : void
+    - jogarPartida() : void
+    - Pontuar(linhas : int) : int {query}
+    - criarPeca() : Peca*
+    - tentarMover(p : Peca&, tabuleiro : const Tabuleiro&, dLinha : int, dColuna : int) : bool
+    - tentarRodar(p : Peca&, tabuleiro : const Tabuleiro&) : bool
+    - tentarSaltar(p : Peca&, tabuleiro : const Tabuleiro&) : void
+  }
+
   class Tabuleiro {
     + {static} linhas : const int = 20
     + {static} colunas : const int = 10
@@ -36,15 +72,49 @@ package "Logica" {
     + obterPosicao() : Posicao {query}
     + obterBlocos(blocos : Posicao [NUM_BLOCOS]) : void {query}
     + deslocar(dLinha : int, dColuna : int) : void
+    + <<virtual>> rodar() : void
+    + <<virtual>> rodarContrario() : void
     # definirForma(novaForma : const int [NUM_BLOCOS][2]) : void
   }
 
   class PecaO {
     + PecaO()
+    + rodar() : void {override}
+    + rodarContrario() : void {override}
   }
-
   class PecaI {
     + PecaI()
+  }
+  class PecaT {
+    + PecaT()
+  }
+  class PecaL {
+    + PecaL()
+  }
+  class PecaJ {
+    + PecaJ()
+  }
+  class PecaS {
+    + PecaS()
+  }
+  class PecaZ {
+    + PecaZ()
+  }
+
+  class Classificacoes {
+    - lista : std::vector<Registo>
+    - nomeFicheiro : const std::string = "classificacoes.txt"
+    + Classificacoes()
+    + gravar() : void {query}
+    + atualizarLista(Nome : const std::string&, Pontos : int) : void
+    + getLista() : const std::vector<Registo>& {query}
+    - ler() : void
+    - ordenar() : void
+  }
+
+  class Registo <<struct>> {
+    + Pontos : int = 0
+    + Nome : std::string
   }
 
   class Posicao <<struct>> {
@@ -55,14 +125,30 @@ package "Logica" {
 
 Peca <|-- PecaO
 Peca <|-- PecaI
+Peca <|-- PecaT
+Peca <|-- PecaL
+Peca <|-- PecaJ
+Peca <|-- PecaS
+Peca <|-- PecaZ
 Peca *-- "5" Posicao : posicao + forma[4]
-Tabuleiro ..> Peca : <<usa>> cabe() / fixar()
+
+MainCpp ..> Jogo : <<cria>>
+Jogo *--> "1" Ecra : ecra
+Jogo o--> "0..2" Peca : peca, proximaPeca (new/delete)
+Jogo *--> "1" Classificacoes : classificacoes
+Classificacoes *-- "0..*" Registo : lista
+Ecra ..> Registo : <<desenha>>
+Jogo ..> Tabuleiro : <<cria>> tabuleiro (local)
 Ecra ..> Tabuleiro : <<desenha>>
 Ecra ..> Peca : <<desenha>>
+Tabuleiro ..> Peca : <<usa>> cabe() / fixar()
 
-note bottom of Ecra
-  Unica classe que usa o PDCurses.
-  main() (Main.cpp) cria o Ecra, o Tabuleiro
-  e as Pecas (new PecaO / new PecaI ao acaso).
+note bottom of PecaO
+  Redefine rodar() e rodarContrario()
+  com o corpo vazio: o quadrado nao roda.
+end note
+note top of Jogo
+  Esta na Logica mas usa o Ecra para desenhar
+  e ler teclas: e a ponte entre as duas partes.
 end note
 @enduml
