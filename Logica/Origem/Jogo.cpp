@@ -89,6 +89,7 @@ void Jogo::jogarPartida() {
             break;
         case ' ':
             tentarSaltar(*peca, tabuleiro);
+            contadorFrames = FRAMES_POR_QUEDA;   // fixa ja neste frame
             break;
         case 'q':
             aJogar = false;

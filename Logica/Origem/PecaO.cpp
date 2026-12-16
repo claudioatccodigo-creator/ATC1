@@ -11,3 +11,7 @@ void PecaO::rodar() {
 void PecaO::rodarContrario() {
         
 }
+
+int PecaO::obtercor() const {
+    return 2;
+}
