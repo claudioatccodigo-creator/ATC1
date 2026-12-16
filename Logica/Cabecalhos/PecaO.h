@@ -7,4 +7,5 @@ public:
     PecaO();
     void rodar() override;
     void rodarContrario() override;
+    int obtercor() const override;
 };

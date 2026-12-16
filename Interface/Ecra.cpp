@@ -3,6 +3,8 @@
 #include "Tabuleiro.h"
 #include "Peca.h"
 
+
+
 using namespace std;
 
 // tamanho de tudo o que se desenha no jogo (para centrar)
@@ -29,7 +31,28 @@ Ecra::Ecra()
     curs_set(0); //Esconde o cursor do terminal
     origemLinha = (LINES - ALTURA_JOGO) / 2;
     origemColuna = (COLS - LARGURA_JOGO) / 2 + 1;
+    if (has_colors()) {
+        start_color();
+        // init_pair(ID_DO_PAR, COR_TEXTO, COR_FUNDO);
+        init_pair(1, COLOR_BLACK, COLOR_CYAN);    // Peça I
+        init_pair(2, COLOR_BLACK, COLOR_YELLOW);  // Peça O
+        init_pair(3, COLOR_BLACK, COLOR_MAGENTA); // Peça T
+        init_pair(4, COLOR_BLACK, COLOR_GREEN);   // Peça S
+        init_pair(5, COLOR_BLACK, COLOR_RED);     // Peça Z
+        init_pair(6, COLOR_BLACK, COLOR_BLUE);    // Peça J
+        init_pair(7, COLOR_BLACK, COLOR_WHITE);   // Peça L (ncurses não tem laranja nativo)
+        // sombra: cor da peca na letra, fundo preto (par = cor + 7)
+        init_pair(8, COLOR_CYAN, COLOR_BLACK);
+        init_pair(9, COLOR_YELLOW, COLOR_BLACK);
+        init_pair(10, COLOR_MAGENTA, COLOR_BLACK);
+        init_pair(11, COLOR_GREEN, COLOR_BLACK);
+        init_pair(12, COLOR_RED, COLOR_BLACK);
+        init_pair(13, COLOR_BLUE, COLOR_BLACK);
+        init_pair(14, COLOR_WHITE, COLOR_BLACK);
+    }
 }
+
+
 
 Ecra::~Ecra() //destrutor
 {
@@ -70,6 +93,7 @@ void Ecra::desenhar(const Tabuleiro& tabuleiro, const Peca& peca, const Peca& pr
 {
     erase();
     desenharTabuleiro(tabuleiro);
+    desenharSombra(tabuleiro, peca);
     desenharPeca(peca);
     desenharCaixa();
     desenharProximaPeca(proximaPeca);
@@ -148,12 +172,17 @@ void Ecra::desenharTabuleiro(const Tabuleiro& tabuleiro) const
         mvaddch(origemLinha + l, origemColuna - 1, '|');
         mvaddch(origemLinha + l, origemColuna + 2 * Tabuleiro::colunas, '|');
         for (int c = 0; c < Tabuleiro::colunas; c++)
-            if (tabuleiro.estaOcupada(l, c))
-                mvprintw(origemLinha + l, origemColuna + 2 * c, "[]");
+            if (tabuleiro.estaOcupada(l, c)) {
+                int cor = tabuleiro.corOcupada(l, c);
+                attron(COLOR_PAIR(cor));
+                mvprintw(origemLinha + l, origemColuna + 2 * c, "  ");
+                attroff(COLOR_PAIR(cor));
+            }
     }
     for (int c = -1; c <= 2 * Tabuleiro::colunas; c++)
         mvaddch(origemLinha + Tabuleiro::linhas, origemColuna + c, '-');
 }
+
 
 void Ecra::desenharCaixa() const
 { // moldura da caixa da proxima peca
@@ -182,20 +211,38 @@ void Ecra::desenharCaixa() const
     mvaddch(ultimaLinha, ultimaColuna, '+');
     mvprintw(topo - 1, esquerda, "Proxima");
 }
-
-void Ecra::desenharPeca(const Peca& peca) const
-{ //Pede os 4 blocos à Peca e escreve "[]" em cada um
+void Ecra::desenharSombra(const Tabuleiro& tabuleiro, const Peca& peca) const
+{
+    int d = tabuleiro.distanciaQueda(peca);
     Posicao blocos[Peca::NUM_BLOCOS];
     peca.obterBlocos(blocos);
+
+    int par = peca.obtercor() + 7;
+    attron(COLOR_PAIR(par));
     for (int i = 0; i < Peca::NUM_BLOCOS; i++)
-        mvprintw(origemLinha + blocos[i].linha, origemColuna + 2 * blocos[i].coluna, "[]");
+        mvprintw(origemLinha + blocos[i].linha + d, origemColuna + 2 * blocos[i].coluna, "[]");
+    attroff(COLOR_PAIR(par));
 }
-void Ecra::desenharProximaPeca(const Peca& proximaPeca)const {
+
+void Ecra::desenharPeca(const Peca& peca) const
+{
+    Posicao blocos[Peca::NUM_BLOCOS];
+    peca.obterBlocos(blocos);
+    attron(COLOR_PAIR(peca.obtercor()));   // novo
+    for (int i = 0; i < Peca::NUM_BLOCOS; i++)
+        mvprintw(origemLinha + blocos[i].linha, origemColuna + 2 * blocos[i].coluna, "  ");
+    attroff(COLOR_PAIR(peca.obtercor()));  // novo
+}
+
+void Ecra::desenharProximaPeca(const Peca& proximaPeca) const
+{
     Posicao P = proximaPeca.obterPosicao();
     Posicao blocos[Peca::NUM_BLOCOS];
     proximaPeca.obterBlocos(blocos);
+    attron(COLOR_PAIR(proximaPeca.obtercor()));   // novo
     for (int i = 0; i < Peca::NUM_BLOCOS; i++)
-        mvprintw(origemLinha + PROXIMA_LINHA + (blocos[i].linha - P.linha), origemColuna + PROXIMA_COLUNA + 2 * (blocos[i].coluna - P.coluna) - 1, "[]");
+        mvprintw(origemLinha + PROXIMA_LINHA + (blocos[i].linha - P.linha), origemColuna + PROXIMA_COLUNA + 2 * (blocos[i].coluna - P.coluna) - 1, "  ");
+    attroff(COLOR_PAIR(proximaPeca.obtercor()));  // novo
 }
 
 void Ecra::mensagemERRO(const std::string& ficheiro)const {

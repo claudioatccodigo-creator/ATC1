@@ -16,6 +16,8 @@ public:
     void deslocar(int dLinha, int dColuna);
     virtual void rodar();
     virtual void rodarContrario();
+    virtual int obtercor() const = 0;
+
 
 protected:
     void definirForma(const int novaForma[NUM_BLOCOS][2]);

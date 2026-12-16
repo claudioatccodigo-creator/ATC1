@@ -5,4 +5,5 @@ class PecaT : public Peca
 {
 public:
     PecaT();
+    int obtercor() const override;
 };

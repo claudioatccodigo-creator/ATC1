@@ -17,6 +17,9 @@ bool Tabuleiro::estaOcupada(int linha, int coluna) const {
     }
     return false;
 }
+int Tabuleiro::corOcupada(int linha, int coluna) const {
+    return celulas[linha][coluna];
+}
 bool Tabuleiro::cabe(const Peca& peca) const
 {
     Posicao blocos[Peca::NUM_BLOCOS];
@@ -40,6 +43,26 @@ bool Tabuleiro::cabe(const Peca& peca) const
 
     return true;
 }
+
+int Tabuleiro::distanciaQueda(const Peca& peca) const
+{
+    Posicao blocos[Peca::NUM_BLOCOS];
+    peca.obterBlocos(blocos);
+
+    int d = 0;
+    while (true)
+    {
+        // consegue descer mais?
+        for (int i = 0; i < Peca::NUM_BLOCOS; i++)
+        {
+            int l = blocos[i].linha + d + 1;
+            int c = blocos[i].coluna;
+            if (l >= linhas || estaOcupada(l, c))
+                return d;      // este bloco ja bateu: a peca so desce d linhas
+        }
+        d++;                   // todos cabem: tenta mais uma linha
+    }
+}
 void Tabuleiro::fixar(const Peca& peca)
 {
     Posicao blocos[Peca::NUM_BLOCOS]; //pede a posição dos blocos
@@ -48,7 +71,7 @@ void Tabuleiro::fixar(const Peca& peca)
     for (int i = 0; i < Peca::NUM_BLOCOS; i++) // percorre os 4 blocos
     {
         // 3. escrever na matriz, na casa deste bloco, o valor de "ocupada"
-        celulas[blocos[i].linha][blocos[i].coluna] = 1; //dps alterar por cores
+        celulas[blocos[i].linha][blocos[i].coluna] = peca.obtercor();
     }
 }
 int Tabuleiro::eliminarLinhasCompletas()

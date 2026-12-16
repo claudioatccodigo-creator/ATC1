@@ -17,6 +17,7 @@ class Ecra
     void desenharCaixa() const;
     void desenharPeca(const Peca& peca) const;
     void desenharProximaPeca(const Peca& proximaPeca) const;
+    void desenharSombra(const Tabuleiro& tabuleiro, const Peca& peca) const;
 public:
     Ecra();
     ~Ecra();
